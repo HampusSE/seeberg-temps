@@ -1,0 +1,41 @@
+name: Rapportera ett fel / Report a bug
+description: Något i Seeberg Temps fungerar inte som väntat. You can also write in English.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        [Säkerhetsbrist? Rapportera privat. / Security issue? Report privately.](https://github.com/HampusSE/seeberg-temps/blob/main/SECURITY.md)
+
+        Utelämna användarnamn, serienummer och maskinvaru-ID:n. / Remove usernames, serial numbers and device IDs.
+  - type: input
+    id: version
+    attributes:
+      label: Appversion och Windows-version / App and Windows versions
+      placeholder: "Seeberg Temps 0.2.0, Windows 11 (Setup)"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Vilken del gäller det? / Which part is affected?
+      options:
+        - Temperaturer / Readings
+        - Graf och historik / History
+        - Kompakt läge / Compact view
+        - Installation / Setup
+        - Annat / Other
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Vad gjorde du? / Steps to reproduce
+      description: Ange gärna vilken sensor det gäller. / Include the sensor type if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Vad hände och vad väntade du dig? / Actual and expected results
+    validations:
+      required: true

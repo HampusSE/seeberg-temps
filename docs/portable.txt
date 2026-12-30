@@ -1,0 +1,19 @@
+Seeberg Temps · Windows x64
+
+Packa upp ZIP-filen och öppna Seeberg Temps.exe. Den portabla appen
+installerar ingenting. Tryck F1 för att se vilka sensorer som hittades.
+F5 söker igen. G växlar till det lilla fönstret och P fäster det överst.
+Saknas CPU-temperaturen? Setup har valfritt CPU-stöd för kompatibla
+processorer. Läs om tjänsten och PawnIO på projektsidan.
+
+Extract the ZIP and open Seeberg Temps.exe. The portable app installs nothing.
+Press F1 to see available sensors and F5 to scan again. G switches to compact
+view and P keeps it on top. The interface is in Swedish.
+Missing a CPU reading? Setup offers optional support for compatible CPUs.
+See the project page for details about the helper service and PawnIO.
+
+https://github.com/HampusSE/seeberg-temps
+https://github.com/HampusSE/seeberg-temps/blob/main/README.en.md
+
+MIT · LICENSE
+Tredjepartslicenser / Third-party notices · THIRD-PARTY.txt

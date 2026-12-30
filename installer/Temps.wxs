@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <!-- One ProductCode per app version. Keep UpgradeCode and component GUIDs stable. -->
+  <Product Id="$(var.ProductCode)" Name="Seeberg Temps" Manufacturer="Hampus Seeberg"
+           Version="$(var.Version)" UpgradeCode="AF6B59BA-CC24-4377-9BDD-C40914C6B41F"
+           Language="1053" Codepage="1252">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perMachine"
+             InstallPrivileges="elevated" Description="Seeberg Temps" />
+    <MajorUpgrade DowngradeErrorMessage="En nyare version av Seeberg Temps är redan installerad."
+                  Schedule="afterInstallInitialize" MigrateFeatures="no" />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+    <Condition Message="Windows x64 krävs.">Installed OR VersionNT64</Condition>
+    <Property Id="ARPNOMODIFY" Value="1" />
+    <Property Id="ARPNOREPAIR" Value="1" />
+    <Property Id="MSIRESTARTMANAGERCONTROL" Value="Disable" />
+    <Icon Id="TempsIcon.exe" SourceFile="assets\app.ico" />
+    <Property Id="ARPPRODUCTICON" Value="TempsIcon.exe" />
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramMenuFolder" />
+      <Directory Id="ProgramFiles64Folder">
+        <Directory Id="INSTALLFOLDER" Name="Seeberg Temps">
+          <Component Id="AppFiles" Win64="yes" Guid="277BD97F-4360-45D6-A640-9F53C114D20C">
+            <File Id="TempsExe" Source="$(var.Bin)\Seeberg Temps.exe" KeyPath="yes">
+              <Shortcut Id="AppsMenu" Advertise="yes" Directory="ProgramMenuFolder"
+                        Name="Seeberg Temps" WorkingDirectory="INSTALLFOLDER"
+                        Icon="TempsIcon.exe" IconIndex="0" />
+            </File>
+            <File Id="Notices" Source="THIRD-PARTY.txt" />
+            <File Id="ModuleSources" Source="$(var.Bin)\Licenser.zip" />
+          </Component>
+          <Component Id="CpuFiles" Win64="yes" Guid="CCCBCF85-C97B-46BC-A944-665B563D8371">
+            <File Id="CpuExe" Source="$(var.Bin)\Seeberg CPU.exe" KeyPath="yes" />
+            <ServiceInstall Id="SensorService" Name="SeebergTempsCpu" DisplayName="Seeberg Temps CPU"
+                 Description="Läser enbart CPU-temperaturen på begäran från Seeberg Temps. Stängs vid inaktivitet."
+                 Type="ownProcess" Start="demand" ErrorControl="normal" Vital="yes">
+              <!-- SYSTEM and administrators have full control. Interactive users may
+                   only query status (0x4) and start (0x10) this dedicated helper. -->
+              <PermissionEx Id="SensorAccess" Sddl="D:P(A;;GA;;;SY)(A;;GA;;;BA)(A;;0x14;;;IU)" />
+            </ServiceInstall>
+            <ServiceControl Id="StopSensor" Name="SeebergTempsCpu" Stop="both" Remove="uninstall" Wait="yes" />
+          </Component>
+        </Directory>
+      </Directory>
+    </Directory>
+    <Feature Id="Temps" Title="Seeberg Temps" Level="1" Absent="disallow">
+      <ComponentRef Id="AppFiles" />
+    </Feature>
+    <Feature Id="Cpu" Title="CPU-stöd" Level="2">
+      <ComponentRef Id="CpuFiles" />
+    </Feature>
+  </Product>
+</Wix>
